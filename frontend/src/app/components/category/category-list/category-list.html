@@ -1,0 +1,33 @@
+<div class="page-header">
+  <h2>📂 Catégories</h2>
+  <button class="btn-primary" (click)="openCreate()">+ Ajouter</button>
+</div>
+
+@if (showForm) {
+  <div class="modal-overlay">
+    <div class="modal">
+      <h3>{{ editMode ? 'Modifier' : 'Nouvelle' }} Catégorie</h3>
+      <input [(ngModel)]="selectedCategory.name" placeholder="Nom *" required />
+      <input [(ngModel)]="selectedCategory.description" placeholder="Description" />
+      <div class="modal-actions">
+        <button class="btn-primary" (click)="save()">Enregistrer</button>
+        <button class="btn-secondary" (click)="showForm=false">Annuler</button>
+      </div>
+    </div>
+  </div>
+}
+
+<div class="card-grid">
+  @for (category of categories; track category.id) {
+    <div class="card">
+      <h3>{{ category.name }}</h3>
+      <p>{{ category.description }}</p>
+      <div class="card-actions">
+        <button class="btn-edit" (click)="openEdit(category)">✏️ Modifier</button>
+        <button class="btn-delete" (click)="delete(category.id!)">🗑️ Supprimer</button>
+      </div>
+    </div>
+  } @empty {
+    <div class="empty">Aucune catégorie trouvée.</div>
+  }
+</div>

@@ -1,0 +1,35 @@
+<div class="page-header">
+  <h2>🏷️ Marques</h2>
+  <button class="btn-primary" (click)="openCreate()">+ Ajouter</button>
+</div>
+
+@if (showForm) {
+  <div class="modal-overlay">
+    <div class="modal">
+      <h3>{{ editMode ? 'Modifier' : 'Nouvelle' }} Marque</h3>
+      <input [(ngModel)]="selectedBrand.name" placeholder="Nom *" required />
+      <input [(ngModel)]="selectedBrand.description" placeholder="Description" />
+      <input [(ngModel)]="selectedBrand.country" placeholder="Pays" />
+      <div class="modal-actions">
+        <button class="btn-primary" (click)="save()">Enregistrer</button>
+        <button class="btn-secondary" (click)="showForm=false">Annuler</button>
+      </div>
+    </div>
+  </div>
+}
+
+<div class="card-grid">
+  @for (brand of brands; track brand.id) {
+    <div class="card">
+      <h3>{{ brand.name }}</h3>
+      <p>{{ brand.description }}</p>
+      <p class="country">🌍 {{ brand.country }}</p>
+      <div class="card-actions">
+        <button class="btn-edit" (click)="openEdit(brand)">✏️ Modifier</button>
+        <button class="btn-delete" (click)="delete(brand.id!)">🗑️ Supprimer</button>
+      </div>
+    </div>
+  } @empty {
+    <div class="empty">Aucune marque trouvée.</div>
+  }
+</div>

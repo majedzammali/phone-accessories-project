@@ -1,0 +1,79 @@
+<div class="page-header">
+  <h2>📱 Accessoires</h2>
+  <button class="btn-primary" (click)="openCreate()">+ Ajouter</button>
+</div>
+
+<div class="search-bar">
+  <input [(ngModel)]="searchKeyword"
+         placeholder="🔍 Rechercher un accessoire..."
+         (input)="search()" />
+</div>
+
+@if (showForm) {
+  <div class="modal-overlay">
+    <div class="modal">
+      <h3>{{ editMode ? 'Modifier' : 'Nouvel' }} Accessoire</h3>
+      <input [(ngModel)]="selectedAccessory.name" placeholder="Nom *" required />
+      <input [(ngModel)]="selectedAccessory.price" type="number" placeholder="Prix *" />
+      <input [(ngModel)]="selectedAccessory.stock" type="number" placeholder="Stock *" />
+      <input [(ngModel)]="selectedAccessory.type" placeholder="Type (ex: Chargeur, Coque...)" />
+      <input [(ngModel)]="selectedAccessory.description" placeholder="Description" />
+      <select [(ngModel)]="selectedBrandId">
+        <option [value]="0" disabled>-- Choisir une marque --</option>
+        @for (brand of brands; track brand.id) {
+          <option [value]="brand.id">{{ brand.name }}</option>
+        }
+      </select>
+      <select [(ngModel)]="selectedCategoryId">
+        <option [value]="0" disabled>-- Choisir une catégorie --</option>
+        @for (cat of categories; track cat.id) {
+          <option [value]="cat.id">{{ cat.name }}</option>
+        }
+      </select>
+      <div class="modal-actions">
+        <button class="btn-primary" (click)="save()">Enregistrer</button>
+        <button class="btn-secondary" (click)="showForm=false">Annuler</button>
+      </div>
+    </div>
+  </div>
+}
+
+<div class="table-wrapper">
+  <table>
+    <thead>
+      <tr>
+        <th>Nom</th>
+        <th>Prix</th>
+        <th>Stock</th>
+        <th>Type</th>
+        <th>Marque</th>
+        <th>Catégorie</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (acc of accessories; track acc.id) {
+        <tr>
+          <td>{{ acc.name }}</td>
+          <td>{{ acc.price | currency:'TND':'symbol':'1.2-2' }}</td>
+          <td>
+            <span [class]="acc.stock > 10 ? 'badge-green' : 'badge-red'">
+              {{ acc.stock }}
+            </span>
+          </td>
+          <td>{{ acc.type }}</td>
+          <td>{{ acc.brand.name }}</td>
+          <td>{{ acc.category.name }}</td>
+          <td>
+            <button class="btn-edit" (click)="openEdit(acc)">✏️</button>
+            <button class="btn-delete" (click)="delete(acc.id!)">🗑️</button>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="7" class="empty">Aucun accessoire trouvé.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
